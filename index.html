@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimalan S Portfolio</title>
+<meta name="description" content="Vimalan S, Senior AI Engineer: multi-agent systems, RAG, NL-to-SQL and LLM observability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: confident, technical, calm
+   IDEA a distributed trace of one request through the systems Vimalan builds
+   PICTURE a trace waterfall: spans from ingest to retrieval, agents, tools, judge, answer
+   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e accent; night on ink
+   TYPE Space Grotesk 500/600 + Inter
+   LAYOUT laptop: title band across, trace full width beneath; phone: title, trace, links */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--soft:light-dark(#3d5864,#9ab8c3);--card:light-dark(#ffffff,#0b2f3d);--line:light-dark(#b9dbe6,#17485a);--pink:#ff2e7e;--sea:light-dark(#0b6e8a,#5cc8e6);--deep:light-dark(#06222e,#021720);--onDeep:#e3f3f8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+nav .me{font:600 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.hero{padding-bottom:0}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.who{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+.pic{flex:none;width:clamp(112px,15vw,190px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--pink);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line);background:#fff}
+.hero h1{font-size:clamp(40px,6.5vw,76px)}
+.role{font:500 clamp(19px,2.2vw,24px)/1.3 "Space Grotesk",sans-serif;color:var(--sea);margin:14px 0 0}
+.intro{font-size:17px;max-width:62ch;margin:0 0 4px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px 24px;margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:1px solid var(--line)}
+.stats b{display:block;font:600 clamp(30px,3.6vw,40px)/1 "Space Grotesk",sans-serif;color:var(--pink);white-space:nowrap}
+.stats span{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.35}
+.trace{margin-top:clamp(28px,4vw,48px);background:var(--deep);color:var(--onDeep);border-radius:14px 14px 0 0;padding:20px clamp(16px,3vw,32px) 26px}
+.tbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:14px;color:#9ab8c3;padding-bottom:14px;border-bottom:1px solid #17485a}
+.tbar b{color:#fff;font-weight:600}
+.ok{color:#4fe3a3}
+.rows{display:grid;gap:8px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm i{font-style:normal;color:#6f95a3}
+.track{position:relative;height:26px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#123d4d calc(10% - 1px) 10%)}
+.span{position:absolute;top:0;bottom:0;border-radius:4px;background:#2c8fab;display:flex;align-items:center;padding:0 8px;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.span.root{background:#14546a}
+.span.hot{background:var(--pink)}
+.span.ok2{background:#1f9e72}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.span{animation:none}.btn:hover{transform:none}html{scroll-behavior:auto}}
+.sec h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.lede{color:var(--soft);margin:0 0 28px;max-width:65ch}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px}
+.about ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.about li{padding-left:22px;position:relative}
+.about li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:2px;background:var(--pink)}
+.certs{display:grid;gap:12px;align-content:start}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.cert svg{flex:none;width:36px;height:36px}
+.cert b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600}
+.cert span{color:var(--soft);font-size:14px}
+.projects{background:var(--card);border-block:1px solid var(--line)}
+.sub{font:600 20px "Space Grotesk",sans-serif;margin:36px 0 14px}
+.sub:first-of-type{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;transition:border-color .15s}
+.pc:hover{border-color:var(--pink)}
+.pc h3{font-size:24px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pc h3 small{font:500 14px Inter,sans-serif;color:var(--sea);white-space:nowrap}
+.pc p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.grid.small .pc{padding:18px}
+.grid.small h3{font-size:20px}
+.stack{width:100%;border-collapse:collapse}
+.stack th,.stack td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.stack th{font:600 17px "Space Grotesk",sans-serif;width:14em;white-space:nowrap}
+.stack td{color:var(--soft)}
+.contact{background:var(--deep);color:var(--onDeep)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.5vw,48px);color:#fff}
+.contact p{color:#9ab8c3;margin:12px 0 0;max-width:55ch}
+.contact .btn{border-color:#e3f3f8;color:#e3f3f8}
+.contact .btn.p{color:#fff;border-color:var(--pink)}
+.mail{font-size:14px;color:#9ab8c3;margin-top:10px}
+footer{background:var(--deep);color:#6f95a3;font-size:14px;border-top:1px solid #17485a;padding:18px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:820px){.head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.who{flex-direction:column;align-items:flex-start}nav a.l{font-size:14px}.row{grid-template-columns:minmax(0,1fr);gap:4px}.stack th,.stack td{display:block;width:auto;padding:4px 0}.stack th{padding-top:14px;border:0}.stack td{padding-bottom:14px}.span{font-size:12px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me" href="#top">Vimalan S</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#stack">Stack</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="head">
+    <div class="who">
+      <img class="pic" src="vimalan.jpg" width="720" height="720" alt="Vimalan S">
+      <div>
+        <h1>Vimalan S</h1>
+        <p class="role">Senior AI Engineer · Generative AI · Agentic systems · RAG</p>
+      </div>
+    </div>
+    <div>
+      <p class="intro">I build production LLM systems: multi-agent workflows, retrieval-augmented generation, and the evaluation and observability that keep them reliable after launch.</p>
+      <div class="btns">
+        <a class="btn p" href="Vimalan_S_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Resume (PDF)</a>
+        <a class="btn" href="https://github.com/VIMALAN2023"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/vimalan-s-9b7aa61b7/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b>3+ yrs</b><span>GenAI in production</span></div>
+    <div><b>18%</b><span>higher answer accuracy from RAG and NL-to-SQL evaluation</span></div>
+    <div><b>25%</b><span>fewer production issues with an LLM eval harness</span></div>
+    <div><b>30%</b><span>lower response latency</span></div>
+    <div><b>2</b><span>Microsoft Azure certifications</span></div>
+  </div>
+
+  <div class="trace" aria-label="Illustration: a trace of one request through the kind of system I build">
+    <div class="tbar"><span><b>trace</b> · ask_question("Which regions grew fastest last quarter?")</span><span class="ok">● answered with citations</span></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</div></header>
+
+<section class="band sec" id="about"><div class="wrap about">
+  <div>
+    <h2>About me</h2>
+    <p class="lede">3+ years shipping generative AI to production, with a background in data engineering.</p>
+    <ul>
+      <li>Currently a <b>Senior AI Engineer</b> building multi-agent e-commerce assistants with AutoGen and the Model Context Protocol (MCP).</li>
+      <li>Previously designed <b>enterprise RAG</b> and <b>natural-language-to-SQL</b> systems with LangGraph, from document processing and reranking to citation-backed answers.</li>
+      <li>I care about the unglamorous parts: <b>evaluation, guardrails, latency and cost</b>. One recent service went 30% faster after optimisation.</li>
+      <li>Spark, AWS and Azure pipelines feeding the AI systems I build.</li>
+    </ul>
+  </div>
+  <div class="certs">
+    <h3 class="sub">Certifications</h3>
+    <div class="cert"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0078d4"/><path d="M11 25 17 9h4l-5 11 8 1-11 4z" fill="#fff"/></svg><div><b>Azure AI Engineer Associate</b><span>Microsoft</span></div></div>
+    <div class="cert"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0078d4"/><path d="M11 25 17 9h4l-5 11 8 1-11 4z" fill="#fff"/></svg><div><b>Azure Data Engineer Associate</b><span>Microsoft</span></div></div>
+  </div>
+</div></section>
+
+<section class="band sec projects" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede">Open-source rebuilds of the kinds of systems I build at work, using public data and documented design decisions.</p>
+  <h3 class="sub">Flagship builds</h3>
+  <div class="grid" id="flag"></div>
+  <h3 class="sub">More projects</h3>
+  <div class="grid small" id="more"></div>
+</div></section>
+
+<section class="band sec" id="stack"><div class="wrap">
+  <h2>Tech stack</h2>
+  <p class="lede">What I reach for, from model to production.</p>
+  <table class="stack"><tbody id="tech"></tbody></table>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk about GenAI engineering.</h2>
+    <p>Open to GenAI engineering roles and collaborations. The quickest way to reach me is LinkedIn.</p>
+  </div>
+  <div>
+    <div class="btns">
+      <a class="btn p" href="https://www.linkedin.com/in/vimalan-s-9b7aa61b7/">Message on LinkedIn</a>
+      <a class="btn" href="mailto:vimal.s2025@gmail.com">Email me</a>
+      <a class="btn" href="Vimalan_S_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="mail">vimal.s2025@gmail.com · Bangalore, India</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Vimalan S</span><a href="https://github.com/VIMALAN2023">github.com/VIMALAN2023</a></div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh = 'https://github.com/VIMALAN2023/';
+
+/* [name, detail, start %, width %, class] */
+const spans = [
+  ['request', 'agent run', 0, 100, 'root'],
+  ['understand', 'LangGraph', 2, 9, ''],
+  ['retrieve', 'hybrid search · rerank', 11, 20, ''],
+  ['plan', 'multi-agent · AutoGen', 31, 15, ''],
+  ['tool_call', 'MCP server · SQL', 46, 22, 'hot'],
+  ['judge', 'LLM-as-judge · guardrails', 68, 14, ''],
+  ['answer', 'citations · chart', 82, 16, 'ok2']
+];
+document.getElementById('rows').innerHTML = spans.map(([n, d, s, w, c], i) =>
+  `<div class="row"><div class="nm">${esc(n)} <i>${esc(d)}</i></div><div class="track"><div class="span ${c}" style="left:${s}%;width:${w}%;animation-delay:${i * 0.12}s">${i === 0 ? '' : esc(n)}</div></div></div>`
+).join('');
+
+const flagship = [
+  ['spanlight', 'Spanlight', 'Observability for multi-agent LLM systems: OpenTelemetry traces across agents and MCP tools, LLM-as-judge, SLOs and cost per model.', ['OpenTelemetry', 'MCP', 'ClickHouse', 'FastAPI', 'React']],
+  ['threadwise', 'Threadwise', 'Multi-agent AI stylist that shops with you by voice, text and photo: outfit building, orders and returns.', ['AutoGen', 'MCP', 'FastAPI', 'React', 'Gemini']],
+  ['enterprise-agentic-rag', 'Enterprise Agentic RAG', 'Multilingual RAG with hybrid search, reranking, verified citations, follow-up questions and refusal when the answer isn\'t in the documents.', ['LangGraph', 'Qdrant', 'FastAPI']],
+  ['querylens', 'QueryLens', 'NL-to-SQL analytics agent: plain-English questions to validated SQL, charts and answers, with query-cost guards and follow-up memory.', ['LangGraph', 'Gemini', 'DuckDB', 'React']]
+];
+const more = [
+  ['ai-meeting-analyzer', 'AI Meeting Analyzer', 'Meeting audio to transcript, multi-agent analysis and an automatic minutes email.', ['CrewAI', 'Gemini', 'Langfuse']],
+  ['medical-llm-lora', 'Medical LLM LoRA', 'QLoRA fine-tuning of Llama 3.2 3B on doctor-patient dialogues, with a base vs fine-tuned safety comparison.', ['PEFT', 'TRL', 'Hugging Face']],
+  ['telco-churn-mlops', 'Telco Churn MLOps', 'XGBoost churn model (ROC-AUC 0.84) tracked in MLflow, served with FastAPI and Gradio, CI/CD to AWS ECS Fargate.', ['MLflow', 'Docker', 'AWS']],
+  ['ecommerce_fabric_lakehouse', 'Fabric Lakehouse', 'Customer 360 medallion lakehouse (Bronze, Silver, Gold) on Microsoft Fabric with PySpark, Delta Lake and Power BI.', ['Fabric', 'PySpark', 'Power BI']]
+];
+const card = ([repo, name, desc, tags]) =>
+  `<a class="pc" href="${gh + encodeURIComponent(repo)}"><h3>${esc(name)} <small>GitHub ↗</small></h3><p>${esc(desc)}</p><div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></a>`;
+document.getElementById('flag').innerHTML = flagship.map(card).join('');
+document.getElementById('more').innerHTML = more.map(card).join('');
+
+const tech = [
+  ['LLMs', 'OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini / Vertex AI, Hugging Face open models'],
+  ['Agents & frameworks', 'LangGraph, LangChain, AutoGen, CrewAI, Model Context Protocol (MCP)'],
+  ['RAG', 'Embeddings, chunking, hybrid search, reranking · FAISS, Qdrant, Pinecone, Chroma'],
+  ['Fine-tuning', 'LoRA, QLoRA, PEFT, PyTorch'],
+  ['Evaluation & ops', 'LLM evaluation, guardrails, Langfuse, logging and monitoring, MLflow'],
+  ['Backend', 'Python (async), FastAPI, Flask, REST API design'],
+  ['Cloud & deployment', 'Docker, Kubernetes, CI/CD · AWS · Azure (AI Foundry, AI Search) · GCP (Cloud Run, BigQuery)'],
+  ['Data engineering', 'PySpark, SQL, ETL/ELT, Redshift, Athena, Snowflake, Microsoft Fabric']
+];
+document.getElementById('tech').innerHTML = tech.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
